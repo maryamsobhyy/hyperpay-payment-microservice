@@ -1,0 +1,162 @@
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-ExtraBold.woff2') format('woff2'),
+        url('SomarRounded-ExtraBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-ExtraBoldItalic.woff2') format('woff2'),
+        url('SomarRounded-ExtraBoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-ExtraLight.woff2') format('woff2'),
+        url('SomarRounded-ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Light.woff2') format('woff2'),
+        url('SomarRounded-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-ExtraLightItalic.woff2') format('woff2'),
+        url('SomarRounded-ExtraLightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-LightItalic.woff2') format('woff2'),
+        url('SomarRounded-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Medium.woff2') format('woff2'),
+        url('SomarRounded-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Regular.woff2') format('woff2'),
+        url('SomarRounded-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-MediumItalic.woff2') format('woff2'),
+        url('SomarRounded-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-RegularItalic.woff2') format('woff2'),
+        url('SomarRounded-RegularItalic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-SemiBold.woff2') format('woff2'),
+        url('SomarRounded-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-SemiBoldItalic.woff2') format('woff2'),
+        url('SomarRounded-SemiBoldItalic.woff') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Thin.woff2') format('woff2'),
+        url('SomarRounded-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-ThinItalic.woff2') format('woff2'),
+        url('SomarRounded-ThinItalic.woff') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Black.woff2') format('woff2'),
+        url('SomarRounded-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-BlackItalic.woff2') format('woff2'),
+        url('SomarRounded-BlackItalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-Bold.woff2') format('woff2'),
+        url('SomarRounded-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Somar Rounded';
+    src: url('SomarRounded-BoldItalic.woff2') format('woff2'),
+        url('SomarRounded-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+

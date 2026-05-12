@@ -1,0 +1,25 @@
+<?php
+
+return array(
+    'owner_name' => 'Owner Name',
+    'type' => 'Type',
+    'priority' => 'Priority',
+    'status' => 'Status',
+    'from' => 'From',
+    'to' => 'To',
+    'title' => 'Reports',
+    'name' => 'Name',
+    'organization_name' => 'Organization name',
+    'city_name' => 'City name',
+    'Search' => 'Search',
+    'branch_name' => 'Branch name',
+    'Seach' => 'Search',
+    'date' => 'Date',
+    'attend_time' => 'Attend Time',
+    'leave_time' => 'Leave Time',
+    'total'=>'Total',
+    'new'=>'New',
+    'in_progress'=>'In progress',
+    'completed'=>'Completed',
+    'late'=>'Late',
+);

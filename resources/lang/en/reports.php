@@ -1,0 +1,35 @@
+<?php
+
+return array(
+    'Subscription' => 'Subscription',
+    'Invoice' => 'Invoice',
+    'Organization' => 'Organization',
+    'Branch' => 'Branch',
+    'Group' => 'Group',
+    'Entity' => 'Entity',
+    'Support' => 'Support',
+    'missionsReport' => 'Missions Report',
+    'missionsStatistics' => 'Missions Statistics',
+    'Most 10 Employees Perform Missions' => 'Most Empoyees perform missions',
+    'Average For Performable with Missions' => 'Average for performable with missions',
+    'Missions by Status' => 'Missions By Status',
+    'Missions by Review Status' => 'Missions by Review Status',
+    'Search' => 'Search',
+    'Download Excel' => 'Download Excel',
+    'Missions Percentage' => 'Missions Percentage',
+    'Moderators Created Missions Percentage' => 'Moderators Created Missions Percentage',
+    'In Progress' => 'In Progress',
+    'Work In Progress' => 'Work in progress',
+    'Under Review' => 'Under Review',
+    'Refused' => 'Refused',
+    'Late' => 'Late',
+    'Completed' => 'Completed',
+    'Pending' => 'Pending',
+    'Matching' => 'Matching',
+    'Selected Employee' => 'Selected Employee',
+    'All Missions' => 'All missions',
+    'Attendances' => "Attendances",
+    'groupStatistics' => "Group Statistics",
+
+
+);

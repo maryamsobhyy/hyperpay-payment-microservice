@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Payment Service",
+    "_postman_id": "f3b8f36a-c2ba-45d1-bf0d-c3b99224cc47",
+    "description": "1) Folder **HyperPay OPPWA (direct)** — exercises HyperPay test API in Postman (Bearer + form body). Obtain `access_token` and `entityId` values from HyperPay / merchant portal ([integration guide](https://hyperpay.docs.oppwa.com/integration-guide)).\n\n2) **App API** — matches `App\\Http\\Controllers\\Api\\PaymentController`; only works if `PAYMENT_SERVICE_URL` in `.env` points at a backend that exposes the payment API (typically another host/process, not localhost loopback).\n\n3) **Webhook** — `X-HYPERPAY-SIGNATURE` must equal `hash_hmac('sha256', raw_body, HYPERPAY_WEBHOOK_SECRET)` — use the collection pre-request helper or sign externally.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "HyperPay OPPWA (direct)",
+      "description": "Test environment base URL commonly used: `https://eu-test.oppwa.com/v1`. HyperPay may assign a different test host — use the URL from your onboarding email or portal.",
+      "item": [
+        {
+          "name": "Create checkout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "try {",
+                  "  const j = pm.response.json();",
+                  "  if (j && j.id) { pm.collectionVariables.set('hyperpay_checkout_id', j.id); }",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{hyperpay_access_token}}" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "entityId", "value": "{{hyperpay_entity_id_visa}}", "description": "Use MADA entity id for mada mode" },
+                { "key": "amount", "value": "10.00" },
+                { "key": "currency", "value": "SAR" },
+                { "key": "paymentType", "value": "DB" },
+                { "key": "merchantTransactionId", "value": "postman-{{$timestamp}}" },
+                { "key": "customer.email", "value": "test@example.com" },
+                { "key": "billing.country", "value": "SA" },
+                { "key": "customer.givenName", "value": "Test" },
+                { "key": "customer.surname", "value": "User" },
+                { "key": "testMode", "value": "EXTERNAL", "description": "Use for integrator / external test cards (omit on production when not using test mode)" }
+              ]
+            },
+            "url": "{{hyperpay_base_url}}/checkouts"
+          }
+        },
+        {
+          "name": "Get checkout payment (status)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{hyperpay_access_token}}" }
+            ],
+            "url": "{{hyperpay_base_url}}/checkouts/{{hyperpay_checkout_id}}/payment?entityId={{hyperpay_entity_id_visa}}",
+            "description": "Run after completing payment in COPYandPAY widget or simulator. Immediately after create, result is often pending until shopper pays."
+          }
+        }
+      ]
+    },
+    {
+      "name": "App API (this service)",
+      "item": [
+        {
+          "name": "Create Payment (proxied)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+            "url": { "raw": "{{base_url}}/api/payments/create", "host": ["{{base_url}}"], "path": ["api", "payments", "create"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenant_id\": 1,\n  \"user_id\": 1001,\n  \"amount\": 129.99,\n  \"currency\": \"SAR\",\n  \"payment_mode\": \"visa\",\n  \"idempotency_key\": \"postman-{{$guid}}\",\n  \"metadata\": {\n    \"source\": \"postman\"\n  }\n}"
+            },
+            "description": "Validated by `PaymentController`; forwards to `PAYMENT_SERVICE_URL` + `/api/payments/create`. Set PAYMENT_SERVICE_URL to your payment-microservice URL (avoid pointing at the same route on the same host to prevent recursion)."
+          }
+        },
+        {
+          "name": "Get Payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/payments/{{payment_id}}", "host": ["{{base_url}}"], "path": ["api", "payments", "{{payment_id}}"] }
+          }
+        },
+        {
+          "name": "Get Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/payments/{{payment_id}}/status", "host": ["{{base_url}}"], "path": ["api", "payments", "{{payment_id}}", "status"] }
+          }
+        },
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+            "url": { "raw": "{{base_url}}/api/subscriptions", "host": ["{{base_url}}"], "path": ["api", "subscriptions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_reference\": \"mobile-user-1001\",\n  \"plan_id\": \"plan-pro-monthly\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Queue Renewal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/subscriptions/{{subscription_id}}/renew", "host": ["{{base_url}}"], "path": ["api", "subscriptions", "{{subscription_id}}", "renew"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "HyperPay Webhook (signed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-HYPERPAY-SIGNATURE", "value": "{{webhook_signature}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/webhooks/hyperpay", "host": ["{{base_url}}"], "path": ["api", "webhooks", "hyperpay"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"8ac7a4ca95d0f91f0195d1adf16f005f\",\n  \"result\": {\n    \"code\": \"000.100.110\",\n    \"description\": \"Request successfully processed in 'Merchant in Integrator Test Mode'\"\n  }\n}"
+        },
+        "description": "Sign the raw body with HMAC-SHA256 using HYPERPAY_WEBHOOK_SECRET. Route must be registered in your deployment."
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Uncomment to auto-sign webhook requests (set collection variables webhook_body and webhook_secret):",
+          "// const CryptoJS = require('crypto-js');",
+          "// const body = pm.collectionVariables.get('webhook_body') || pm.request.body.raw;",
+          "// const secret = pm.collectionVariables.get('webhook_secret') || '';",
+          "// if (pm.info.requestName === 'HyperPay Webhook (signed)' && secret) {",
+          "//   pm.collectionVariables.set('webhook_signature', CryptoJS.HmacSHA256(body, secret).toString());",
+          "// }"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost" },
+    { "key": "payment_id", "value": "1" },
+    { "key": "subscription_id", "value": "1" },
+    { "key": "webhook_signature", "value": "" },
+    { "key": "hyperpay_base_url", "value": "https://eu-test.oppwa.com/v1" },
+    { "key": "hyperpay_access_token", "value": "" },
+    { "key": "hyperpay_entity_id_visa", "value": "" },
+    { "key": "hyperpay_checkout_id", "value": "" }
+  ]
+}

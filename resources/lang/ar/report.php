@@ -1,0 +1,25 @@
+<?php
+
+return array(
+    'Seach' => 'بحث',
+    'Search' => 'بحث',
+    'branch_name' => 'إسم الفرع',
+    'city_name' => 'إسم المدينة',
+    'from' => 'من',
+    'name' => 'الإسم',
+    'organization_name' => 'إسم المؤسسة',
+    'owner_name' => 'إسم المسئول',
+    'priority' => 'الأولوية',
+    'status' => 'الحالة',
+    'title' => 'االتقارير',
+    'to' => 'إلى',
+    'type' => 'النوع',
+    'date' => 'التاريخ' ,
+    'attend_time'=>'وقت الحضور',
+    'leave_time'=>'وقت الانصراف' ,
+    'total'=>'المجموع',
+    'new'=>'جديد',
+    'in_progress'=>'قيد التنفيذ',
+    'completed'=>'مكتمل',
+    'late'=>'متأخر',
+);
